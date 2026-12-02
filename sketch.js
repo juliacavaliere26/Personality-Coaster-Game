@@ -1,36 +1,39 @@
+
 let gameState = "START";
 let winningCoaster = "";
 
 function setup() {
   createCanvas(800, 600);
   textAlign(CENTER, CENTER);
+
+  pixelDensity(1);
+  loadRides();
 }
 
 function draw() {
   background(240);
 
-  //CHECK TO SEE WHICH SCREEN SHOULD BE SHOWING
   if (gameState === "START") {
-    drawStartScreen(); //function in sketch.js
+    drawStartScreen(); 
   }
   else if (gameState === "QUIZ") {
-    drawQuiz(); //function in quiz.js
+    drawQuiz(); 
   }
   else if (gameState === "RESULTS") {
-    drawResults(); //function in results.js
+    drawResults(); 
   }
 }
 
 function mousePressed() {
-  //takes mouse click to correct active screen
   if (gameState === "START") {
-    checkStartClick(); //function in sketch.js
+    checkStartClick(); 
   }
   else if (gameState === "QUIZ") {
-    handleQuizClick(); //function in quiz.js
+    handleQuizClick(); 
   }
   else if (gameState === "RESULTS") {
-    //optional results click handler in results.js
+    
+    handleResultsClick();
   }
 }
 
@@ -75,6 +78,9 @@ function checkStartClick() {
     countC = 0;
     countD = 0;
     winningCoaster = "";
+
+    resetResults();
+
     gameState = "QUIZ";
   }
 }
